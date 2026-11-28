@@ -1,0 +1,159 @@
+{
+  "wso2_version": "7.2.0",
+  "webhook_signature_verified": true,
+  "events": [
+    {
+      "iss": "https://localhost:9443/t/carbon.super",
+      "jti": "b85fe9fa-b3d6-4e1a-aefb-a52d0dbdf2af",
+      "iat": 1795598443029,
+      "rci": "ff7cb75f-5d86-4fd1-b710-cc2dcdb3b439",
+      "events": {
+        "https://schemas.identity.wso2.org/events/credential/event-type/credentialUpdated": {
+          "initiatorType": "ADMIN",
+          "user": {
+            "id": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a",
+            "organization": {
+              "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+              "name": "Super",
+              "orgHandle": "carbon.super",
+              "depth": 0
+            },
+            "ref": "https://localhost:9443/scim2/Users/a7c3aa9b-eb11-4a81-a317-7c8d6e91109a"
+          },
+          "tenant": {
+            "id": "-1234",
+            "name": "carbon.super"
+          },
+          "organization": {
+            "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+            "name": "Super",
+            "orgHandle": "carbon.super",
+            "depth": 0
+          },
+          "userStore": {
+            "id": "UFJJTUFSWQ==",
+            "name": "PRIMARY"
+          },
+          "action": "CREDENTIAL_UPDATE",
+          "credentialType": "PASSWORD"
+        }
+      }
+    },
+    {
+      "iss": "https://localhost:9443/t/carbon.super",
+      "jti": "3bb688cb-d512-46d5-afff-69ab2a182f36",
+      "iat": 1795598445465,
+      "rci": "332f5dc4-16a5-46dc-8e10-bf57bff7e990",
+      "events": {
+        "https://schemas.identity.wso2.org/events/session/event-type/sessionEstablished": {
+          "initiatorType": "USER",
+          "user": {
+            "id": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a",
+            "claims": [
+              {
+                "uri": "http://wso2.org/claims/username",
+                "value": "ssf-4a743051"
+              }
+            ],
+            "organization": {
+              "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+              "name": "Super",
+              "orgHandle": "carbon.super",
+              "depth": 0
+            },
+            "ref": "https://localhost:9443/scim2/Users/a7c3aa9b-eb11-4a81-a317-7c8d6e91109a"
+          },
+          "tenant": {
+            "id": "-1234",
+            "name": "carbon.super"
+          },
+          "organization": {
+            "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+            "name": "Super",
+            "orgHandle": "carbon.super",
+            "depth": 0
+          },
+          "userStore": {
+            "id": "UFJJTUFSWQ==",
+            "name": "PRIMARY"
+          },
+          "application": {
+            "id": "ad0c4d66-04b4-482f-bc73-e37fc305d6fb",
+            "name": "SSF-6dba9c73"
+          },
+          "action": "LOGIN",
+          "session": {
+            "id": "ac80044cba74fed93d3acdcfc5fb5dbe8f4bb6eedc9dbb507f385b21de6adaaa",
+            "loginTime": 1795598445464,
+            "applications": [
+              {
+                "id": "ad0c4d66-04b4-482f-bc73-e37fc305d6fb",
+                "name": "SSF-6dba9c73"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "iss": "https://localhost:9443/t/carbon.super",
+      "jti": "59e7605b-53cb-4de1-8611-7d8ef9046125",
+      "iat": 1795598445535,
+      "rci": "aee09a6e-3686-47c4-a419-36be3b3234dc",
+      "events": {
+        "https://schemas.identity.wso2.org/events/session/event-type/sessionRevoked": {
+          "user": {
+            "id": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a",
+            "claims": [
+              {
+                "uri": "http://wso2.org/claims/username",
+                "value": "ssf-4a743051"
+              }
+            ],
+            "organization": {
+              "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+              "name": "Super",
+              "orgHandle": "carbon.super",
+              "depth": 0
+            },
+            "ref": "https://localhost:9443/scim2/Users/a7c3aa9b-eb11-4a81-a317-7c8d6e91109a"
+          },
+          "tenant": {
+            "id": "-1234",
+            "name": "carbon.super"
+          },
+          "organization": {
+            "id": "10084a8d-113f-4211-a0d5-efe36b082211",
+            "name": "Super",
+            "orgHandle": "carbon.super",
+            "depth": 0
+          },
+          "sessions": [
+            {
+              "id": "ac80044cba74fed93d3acdcfc5fb5dbe8f4bb6eedc9dbb507f385b21de6adaaa",
+              "loginTime": 1795598445464,
+              "applications": [
+                {
+                  "id": "ad0c4d66-04b4-482f-bc73-e37fc305d6fb",
+                  "name": "SSF-6dba9c73"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "targeted_revocation": {
+    "delete_status": 204,
+    "management_session_id": "ac80044cba74fed93d3acdcfc5fb5dbe8f4bb6eedc9dbb507f385b21de6adaaa",
+    "oidc_sid": "fdef3b4e-d773-4bf6-83aa-2f0fcc7fdfc5",
+    "oidc_sub": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a",
+    "scim_id": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a",
+    "verified_oidc_issuer": "https://localhost:9443/oauth2/token",
+    "oidc_sub_matches_scim_id": true,
+    "oidc_sid_matches_management_id": false,
+    "webhook_session_id_matches_target": true,
+    "sessions_after": {}
+  }
+}

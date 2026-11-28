@@ -1,0 +1,32 @@
+{
+  "issuer": "http://localhost:19080",
+  "version": "4.16.0",
+  "password_update": {
+    "self_service_succeeded": true,
+    "oidc_sub": "401267975207780358"
+  },
+  "targeted_revocation": {
+    "deleted_session_id": "401267984082927622",
+    "oidc_sid": "401267984082927622",
+    "oidc_sid_matches_deleted_session": true,
+    "other_session_retained": true
+  },
+  "verified_webhooks": [
+    {
+      "aggregateID": "401267975207780358",
+      "aggregateType": "user",
+      "sequence": 4,
+      "event_type": "user.human.password.changed",
+      "created_at": "2026-11-26T05:19:16.426944Z"
+    },
+    {
+      "aggregateID": "401267984082927622",
+      "aggregateType": "session",
+      "sequence": 5,
+      "event_type": "session.terminated",
+      "created_at": "2026-11-26T05:19:18.409648Z"
+    }
+  ],
+  "audit_events": [],
+  "webhook_signatures_verified": true
+}

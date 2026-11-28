@@ -1,0 +1,67 @@
+{
+  "status": "source_fields_verified_for_sampled_operations",
+  "canonical_fields": {
+    "source": "Configured IdP instance and realm.",
+    "source_record_id": "Stable ID of the observed source record, scoped by origin and feed.",
+    "occurred_at": "Source event time normalized to UTC, preserving source precision.",
+    "operation": "Confirmed identity operation with vendor-specific naming removed.",
+    "subject": "Target kind, identifier and namespace. For an OIDC account it needs a verified correspondence to issuer + sub; for a session, a verified correspondence to issuer + sid."
+  },
+  "keycloak": [
+    {
+      "feed": "GET /admin/realms/lab-source/events",
+      "source_condition": "Successful UPDATE_PASSWORD in the sampled self-service flow",
+      "subject_mapping": "userId matched the ID Token sub for the test client",
+      "event": "credential-change",
+      "event_details": {
+        "credential_type": "password",
+        "change_type": "update"
+      },
+      "notes": "UPDATE_CREDENTIAL was also emitted in the same operation. Use UPDATE_PASSWORD as the authoritative feed entry for this specific flow."
+    },
+    {
+      "feed": "GET /admin/realms/lab-source/admin-events",
+      "source_condition": "Successful DELETE of USER_SESSION with representation.offline=false",
+      "subject_mapping": "Extract ID from sessions/{id}; it matched the ID Token sid",
+      "event": "session-revoked",
+      "on_missing_subject": "Unmappable. Do not invent a wider account action."
+    }
+  ],
+  "wso2": {
+    "version": "7.2.0",
+    "transport": "HMAC-verified webhook",
+    "credential_update": "credentialUpdated arrived after a successful SCIM password update. The event user.id matched the verified OIDC sub.",
+    "targeted_session_revocation": "sessionRevoked arrived after deleting the specified management session. Its sessions[].id matched the deleted management ID. The OIDC sid was different, so RP-facing session correlation remains unverified."
+  },
+  "authentik": {
+    "transport": "Generic webhook",
+    "operation": "Successful administrator update to an existing user's password",
+    "source_condition": "The sampled password_set event matched the audit record of a successful set_password call on an existing user. The action label alone does not distinguish initial setup from update.",
+    "observed_fields": [
+      "event_id",
+      "action",
+      "occurred_at",
+      "source_user_id"
+    ],
+    "subject_mapping": "Webhook source_user_id matched User API pk. In the tested hashed_user_id mode, the User API uid matched sub in the verified ID Token. Resolve using a trusted identity source scoped to this provider; do not use pk directly as sub.",
+    "event": "credential-change",
+    "event_details": {
+      "credential_type": "password",
+      "change_type": "update"
+    },
+    "limits": "The default self-service flow returned HTTP 500 in the scripted test. The password was not updated, and no matching webhook was observed within five seconds. The user API lookup used an administrator in this sampling run; least-privilege identity lookup remains to be verified.",
+    "targeted_session_revocation": {
+      "observed_operation": "Deleting one authenticated session through the management API returned HTTP 204 and removed only that session.",
+      "audit_observation": "No new event was returned by the audit API in the five-second post-operation observation window.",
+      "subject_mapping": "The management API session UUID was different from the sid in the verified ID Token.",
+      "webhook_observation": "Subscriptions for logout and model_deleted shared the same verified receiver as the successful password_set positive control. No candidate delivery was observed during ten seconds after targeted removal.",
+      "status": "No mapping established for this operation."
+    }
+  },
+  "zitadel": {
+    "version": "4.16.0",
+    "transport": "HMAC-verified Actions v2 webhook",
+    "credential_update": "Self-service password update emitted user.human.password.changed; aggregateID matched the verified OIDC sub.",
+    "targeted_session_revocation": "Administrator termination emitted session.terminated; aggregateID matched the targeted session ID and the verified ID Token sid. A second session remained active."
+  }
+}

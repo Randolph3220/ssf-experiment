@@ -1,0 +1,43 @@
+{
+  "sender_issuer": "http://localhost:19100",
+  "host": "127.0.0.1",
+  "port": 19100,
+  "key_file": "sender.pem",
+  "database": "sender.sqlite3",
+  "allow_http_lab": true,
+  "keycloak": {
+    "source": "keycloak-lab",
+    "issuer": "http://localhost:18080/realms/lab-source",
+    "client_id": "ssf-audit-reader",
+    "secret_env": "SSF_KEYCLOAK_SECRET",
+    "poll_seconds": 3,
+    "overlap_ms": 30000
+  },
+  "zitadel": {
+    "source": "zitadel-lab",
+    "issuer": "http://localhost:19080",
+    "secret_env": "SSF_ZITADEL_SIGNING_KEY"
+  },
+  "streams": [
+    {
+      "id": "keycloak",
+      "audience": "urn:lab:keycloak",
+      "url": "http://localhost:19101/events",
+      "subject_issuer": "http://localhost:18080/realms/lab-source",
+      "events": [
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
+      ]
+    },
+    {
+      "id": "zitadel",
+      "audience": "urn:lab:zitadel",
+      "url": "http://localhost:19101/events",
+      "subject_issuer": "http://localhost:19080",
+      "events": [
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
+      ]
+    }
+  ]
+}

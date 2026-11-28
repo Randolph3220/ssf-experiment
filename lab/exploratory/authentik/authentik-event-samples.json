@@ -1,0 +1,69 @@
+{
+  "authentik_version": "2026.8.6",
+  "self_service_password_update": {
+    "final_flow_http_status": 500,
+    "webhook_samples": [],
+    "webhook_observation_seconds": 5,
+    "password_change_date_changed": false,
+    "new_password_login_succeeded": false,
+    "original_password_login_succeeded": true
+  },
+  "admin_password_update_positive_control": {
+    "http_status": 204,
+    "password_change_date_advanced": true,
+    "new_password_login_succeeded": true,
+    "webhook_observation_seconds": 12,
+    "webhook_samples_in_observation_window": [
+      {
+        "event_id": "3d4c0ac1-1d18-4e56-b073-d311956e2a6d",
+        "action": "password_set",
+        "occurred_at": "2026-11-25T08:07:31.753327+00:00",
+        "source_user_id": 11
+      }
+    ],
+    "event_id_matched_audit_record": true
+  },
+  "oidc": {
+    "id_token_issuer": "http://127.0.0.1:19000/application/o/ssf-sample/",
+    "id_token_sub": "bf37618c9388c57cf7fb9743d36eec67a159e9003b6a4f9fab64ca666544b15d",
+    "subject_mode": "hashed_user_id",
+    "raw_source_user_id_matches_sub": false,
+    "user_api_pk_matches_webhook_user": true,
+    "user_api_uid_matches_sub": true,
+    "signatures_and_nonce_verified": true
+  },
+  "targeted_session_revocation": {
+    "administrative_response_status": 204,
+    "target_session_uuid": "487ace71-0802-4b1d-8ebb-707c83745002",
+    "other_session_uuid": "bc87e789-ca7d-45ad-9109-de92a789155f",
+    "verified_oidc_sid_target": "0442fc541152666313725962d587b28a58f292e51ebf6a480f3fefeb95273887",
+    "verified_oidc_sid_other": "7bd3db92c42cf05cd4cc1290304ca6770a1ab4685408f5cb2b7b0f60b312be0b",
+    "management_uuid_matches_target_sid": false,
+    "target_removed": true,
+    "other_session_retained": true,
+    "audit_events": [],
+    "audit_observation_seconds": 5,
+    "all_new_audit_actions_in_window": [],
+    "webhook_delivery_tested": false
+  },
+  "targeted_session_revocation_webhook": {
+    "configured_actions": [
+      "logout",
+      "model_deleted"
+    ],
+    "positive_control": {
+      "event_id": "d81ae862-21d3-4ee4-bad8-8fa885e91935",
+      "action": "password_set",
+      "occurred_at": "2026-11-25T09:01:16.618717+00:00",
+      "source_user_id": 15,
+      "request_path": "/api/v3/core/users/15/set_password/",
+      "model": null
+    },
+    "admin_delete_status": 204,
+    "target_removed": true,
+    "target_session_uuid": "a133350a-15d2-49cd-9987-f37abd715404",
+    "target_id_token_sid": "a2ad8818b83b20a3129232a1cec52f918a070f060754c01dda245d3083ce5350",
+    "post_delete_observation_seconds": 10,
+    "received_revocation_candidate_deliveries": []
+  }
+}

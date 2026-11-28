@@ -1,0 +1,100 @@
+[
+  {
+    "adapter": "keycloak",
+    "event": {
+      "source": "http://localhost:18080/realms/lab-source",
+      "record_id": "8324bfd3-5ef4-4fb1-a639-bd846450b6e6",
+      "occurred_at": "2026-11-25T07:51:07.054000+00:00",
+      "operation": "credential-change",
+      "subject": {
+        "namespace": "oidc_account",
+        "id": "795b4119-b2a9-4347-827b-aecccffcfef4"
+      }
+    },
+    "outcome": {
+      "status": "mapped",
+      "subject": {
+        "format": "iss_sub",
+        "iss": "http://localhost:18080/realms/lab-source",
+        "sub": "795b4119-b2a9-4347-827b-aecccffcfef4"
+      },
+      "events": {
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change": {
+          "credential_type": "password",
+          "change_type": "update",
+          "event_timestamp": 1795593067
+        }
+      }
+    }
+  },
+  {
+    "adapter": "keycloak",
+    "event": {
+      "source": "http://localhost:18080/realms/lab-source",
+      "record_id": "29f97c7c-61eb-4337-9309-0e415f2e6c66",
+      "occurred_at": "2026-11-25T07:51:13.465000+00:00",
+      "operation": "session-revoked",
+      "subject": {
+        "namespace": "oidc_session",
+        "id": "evPdy4LQNDs3ADWIoaOOxTO7"
+      }
+    },
+    "outcome": {
+      "status": "mapped",
+      "subject": {
+        "format": "opaque",
+        "id": "evPdy4LQNDs3ADWIoaOOxTO7"
+      },
+      "events": {
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked": {
+          "event_timestamp": 1795593073
+        }
+      }
+    }
+  },
+  {
+    "adapter": "wso2",
+    "event": {
+      "source": "https://localhost:9443/t/carbon.super",
+      "record_id": "b85fe9fa-b3d6-4e1a-aefb-a52d0dbdf2af",
+      "occurred_at": "2026-11-25T09:20:43.029000+00:00",
+      "operation": "credential-change",
+      "subject": {
+        "namespace": "oidc_account",
+        "id": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a"
+      }
+    },
+    "outcome": {
+      "status": "mapped",
+      "subject": {
+        "format": "iss_sub",
+        "iss": "https://localhost:9443/oauth2/token",
+        "sub": "a7c3aa9b-eb11-4a81-a317-7c8d6e91109a"
+      },
+      "events": {
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change": {
+          "credential_type": "password",
+          "change_type": "update",
+          "event_timestamp": 1795598443
+        }
+      }
+    }
+  },
+  {
+    "adapter": "wso2",
+    "event": {
+      "source": "https://localhost:9443/t/carbon.super",
+      "record_id": "59e7605b-53cb-4de1-8611-7d8ef9046125",
+      "occurred_at": "2026-11-25T09:20:45.535000+00:00",
+      "operation": "session-revoked",
+      "subject": {
+        "namespace": "wso2_management_session",
+        "id": "ac80044cba74fed93d3acdcfc5fb5dbe8f4bb6eedc9dbb507f385b21de6adaaa"
+      }
+    },
+    "outcome": {
+      "status": "unresolved_session_binding",
+      "reason": "Management ID is not the verified OIDC sid"
+    }
+  }
+]

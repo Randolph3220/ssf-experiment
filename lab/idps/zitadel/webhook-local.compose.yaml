@@ -1,0 +1,26 @@
+services:
+  zitadel-api:
+    environment:
+      ZITADEL_HTTPCLIENT_DENYLIST: ${ZITADEL_LAB_DENYLIST:?required}
+    networks:
+      zitadel: {}
+      sampling: {}
+  webhook-sampler:
+    image: python:3.12-alpine
+    command: ["python", "-B", "/app/capture.py"]
+    environment:
+      SAMPLE_READER_KEY: ${ZITADEL_SAMPLE_READER_KEY:?required}
+    ports:
+      - "127.0.0.1:19005:8000"
+    volumes:
+      - ./capture.py:/app/capture.py:ro
+    networks:
+      zitadel: {}
+      sampling:
+        ipv4_address: 172.29.70.5
+networks:
+  sampling:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.70.0/28

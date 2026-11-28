@@ -1,0 +1,12 @@
+name: ssf-wso2
+
+services:
+  identity:
+    image: docker.io/wso2/wso2is:7.2.0
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - identity-db:/home/wso2carbon/wso2is-7.2.0/repository/database
+
+volumes:
+  identity-db:

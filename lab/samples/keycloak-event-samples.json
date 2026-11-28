@@ -1,0 +1,50 @@
+{
+  "keycloak_version": "26.8.2",
+  "issuer": "http://localhost:18080/realms/lab-source",
+  "credential_change": {
+    "observed_user_events": [
+      {
+        "id": "8324bfd3-5ef4-4fb1-a639-bd846450b6e6",
+        "time": 1795593067054,
+        "type": "UPDATE_PASSWORD",
+        "userId": "795b4119-b2a9-4347-827b-aecccffcfef4"
+      },
+      {
+        "id": "0200f184-616f-4071-986f-94f25e640408",
+        "time": 1795593067054,
+        "type": "UPDATE_CREDENTIAL",
+        "userId": "795b4119-b2a9-4347-827b-aecccffcfef4"
+      }
+    ],
+    "id_token_sub": "795b4119-b2a9-4347-827b-aecccffcfef4",
+    "original_session_a_retained": false,
+    "other_session_b_retained": true,
+    "new_password_login_succeeded": true
+  },
+  "targeted_session_revocation": {
+    "verified_id_token_sid": "evPdy4LQNDs3ADWIoaOOxTO7",
+    "observed_admin_events": [
+      {
+        "id": "29f97c7c-61eb-4337-9309-0e415f2e6c66",
+        "time": 1795593073465,
+        "operationType": "DELETE",
+        "resourceType": "USER_SESSION",
+        "resourcePath": "sessions/evPdy4LQNDs3ADWIoaOOxTO7",
+        "representation": "{\"offline\":false}"
+      }
+    ],
+    "target_session_still_active": false,
+    "other_session_b_retained": true
+  },
+  "audit_reader": {
+    "role": "view-events",
+    "authentication": "client_credentials",
+    "oauth_scope": "kc-admin-api",
+    "event_paths_verified": [
+      "/events",
+      "/admin-events"
+    ],
+    "millisecond_window_verified": true,
+    "list_users_status": 403
+  }
+}

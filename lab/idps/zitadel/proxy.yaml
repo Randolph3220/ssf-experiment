@@ -1,0 +1,19 @@
+http:
+  routers:
+    login:
+      entryPoints: [web]
+      rule: 'PathPrefix(`/ui/v2/login`)'
+      service: login
+    api:
+      entryPoints: [web]
+      rule: 'PathPrefix(`/`)'
+      service: api
+  services:
+    login:
+      loadBalancer:
+        servers:
+          - url: http://zitadel-login:3000
+    api:
+      loadBalancer:
+        servers:
+          - url: h2c://zitadel-api:8080
