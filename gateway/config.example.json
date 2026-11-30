@@ -1,0 +1,15 @@
+{
+  "origin": "http://localhost:19102",
+  "issuer": "http://localhost:18080/realms/lab-source",
+  "allow_http_lab": true,
+  "session_seconds": 1800,
+  "receiver_database": null,
+  "gateway_client": {
+    "client_id": "ssf-gateway",
+    "secret_env": "SSF_GATEWAY_CLIENT_SECRET"
+  },
+  "app_client": {
+    "client_id": "ssf-app-a",
+    "secret_env": "SSF_APP_CLIENT_SECRET"
+  }
+}

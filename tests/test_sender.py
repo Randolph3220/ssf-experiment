@@ -2,10 +2,11 @@ import copy
 import hashlib
 import hmac
 import json
+import sqlite3
 import tempfile
 import time
 import unittest
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import IPv4Address
@@ -19,6 +20,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
+from receiver.main import server_for
 from sender.adapters import keycloak, zitadel
 from sender.delivery.push import Push
 from sender.main import handler_factory, https_settings
@@ -28,8 +30,9 @@ SAMPLES = Path(__file__).resolve().parents[1] / "lab" / "samples"
 
 
 @contextmanager
-def serve_https(server, context):
-    server.socket = context.wrap_socket(server.socket, server_side=True)
+def serve_https(server, context=None):
+    if context:
+        server.socket = context.wrap_socket(server.socket, server_side=True)
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -50,6 +53,22 @@ def records():
         *[zitadel.normalize(row, source="zi", issuer=zi["issuer"], expected_instance=None)
           for row in zi["verified_webhooks"]],
     ]
+
+
+def write_test_certificate(folder):
+    tls_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "localhost")])
+    now = datetime.now(timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
+            .public_key(tls_key.public_key()).serial_number(x509.random_serial_number())
+            .not_valid_before(now - timedelta(minutes=1)).not_valid_after(now + timedelta(hours=1))
+            .add_extension(x509.SubjectAlternativeName([x509.IPAddress(IPv4Address("127.0.0.1"))]),
+                           critical=False)
+            .sign(tls_key, hashes.SHA256()))
+    (folder / "tls.crt").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    (folder / "tls.key").write_bytes(tls_key.private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    return {"cert_file": "tls.crt", "key_file": "tls.key"}
 
 
 class SenderTest(unittest.TestCase):
@@ -126,20 +145,9 @@ class SenderTest(unittest.TestCase):
 
     def test_https_discovery_and_signed_push(self):
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-        tls_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-        name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "localhost")])
-        now = datetime.now(timezone.utc)
-        cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
-                .public_key(tls_key.public_key()).serial_number(x509.random_serial_number())
-                .not_valid_before(now - timedelta(minutes=1)).not_valid_after(now + timedelta(hours=1))
-                .add_extension(x509.SubjectAlternativeName([x509.IPAddress(IPv4Address("127.0.0.1"))]),
-                               critical=False)
-                .sign(tls_key, hashes.SHA256()))
         folder = self.path.parent
+        tls = write_test_certificate(folder)
         ca = folder / "tls.crt"
-        ca.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-        (folder / "tls.key").write_bytes(tls_key.private_bytes(
-            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
         jwk = jwt.algorithms.RSAAlgorithm.to_jwk(key.public_key(), as_dict=True)
         jwk.update(kid="lab-key", alg="RS256", use="sig")
         received = []
@@ -166,9 +174,7 @@ class SenderTest(unittest.TestCase):
               requests.Session() as client):
             origin = f"https://127.0.0.1:{sender.server_port}"
             issuer = origin + "/signals"
-            context, routes = https_settings({
-                "sender_issuer": issuer, "tls": {"cert_file": "tls.crt", "key_file": "tls.key"},
-            }, folder)
+            context, routes = https_settings({"sender_issuer": issuer, "tls": tls}, folder)
             sender.RequestHandlerClass = handler_factory(self.store, None, None, jwk, routes)
             streams = [
                 {"id": source, "audience": f"urn:test:{source}",
@@ -254,6 +260,90 @@ class SenderTest(unittest.TestCase):
         with self.store.connect() as db:
             self.assertEqual([r["state"] for r in db.execute("SELECT state FROM deliveries ORDER BY id")],
                              ["delivered", "delivered"])
+
+
+class ReceiverIntegrationTest(unittest.TestCase):
+    def test_https_push_persistence_rejection_and_replay(self):
+        samples = [event for event in records() if event]
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        other_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        jwk = jwt.algorithms.RSAAlgorithm.to_jwk(key.public_key(), as_dict=True)
+        jwk.update(kid="lab-key", alg="RS256", use="sig")
+        event_types = [
+            "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+            "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+        ]
+        with (tempfile.TemporaryDirectory() as directory,
+              ThreadingHTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as sender,
+              requests.Session() as http):
+            folder = Path(directory)
+            tls = write_test_certificate(folder)
+            issuer = f"https://127.0.0.1:{sender.server_port}/signals"
+            context, routes = https_settings({"sender_issuer": issuer, "tls": tls}, folder)
+            store = Store(folder / "sender.sqlite3")
+            store.ingest(samples)
+            sender.RequestHandlerClass = handler_factory(store, None, None, jwk, routes)
+            streams = [
+                {"id": source, "issuer": issuer, "audience": f"urn:test:{source}",
+                 "subject_issuer": subject_issuer, "events": event_types}
+                for source, subject_issuer in {row["source"]: row["subject"]["issuer"] for row in samples}.items()
+            ]
+            config = folder / "receiver.json"
+            database = folder / "receiver.sqlite3"
+            config.write_text(json.dumps({"port": 0, "database": database.name, "tls": tls,
+                                          "sender_ca_file": tls["cert_file"], "streams": streams}), encoding="utf-8")
+            http.trust_env = False
+            http.verify = str(folder / tls["cert_file"])
+
+            def post(receiver, token):
+                url = f"https://127.0.0.1:{receiver.server_port}/events"
+                return http.post(url, data=token, headers={"Content-Type": "application/secevent+jwt"}, timeout=5)
+
+            with serve_https(sender, context):
+                with server_for(config) as receiver, serve_https(receiver):
+                    url = f"https://127.0.0.1:{receiver.server_port}/events"
+                    push = Push(store, issuer=issuer, streams=[dict(stream, url=url) for stream in streams],
+                                private_key=key, key_id=jwk["kid"], http=http, require_https=True)
+                    push.schedule()
+                    push.send_due()
+                    with store.connect() as db:
+                        deliveries = db.execute("SELECT * FROM deliveries ORDER BY id").fetchall()
+                    self.assertEqual([(row["state"], row["last_result"]) for row in deliveries],
+                                     [("delivered", "202")] * 4)
+                    token = deliveries[0]["token"]
+                    claims = jwt.decode(token, options={"verify_signature": False})
+                    header = jwt.get_unverified_header(token)
+                    for invalid in (
+                        jwt.encode(claims, other_key, algorithm="RS256", headers=header),
+                        jwt.encode(dict(claims, iss="https://unconfigured.example"), key,
+                                   algorithm="RS256", headers=header),
+                        jwt.encode(dict(claims, aud="urn:test:unknown"), key, algorithm="RS256", headers=header),
+                        jwt.encode(dict(claims, sub_id={"format": "opaque"}), key, algorithm="RS256", headers=header),
+                        jwt.encode(dict(claims, events={"urn:test:unsupported": {}}), key,
+                                   algorithm="RS256", headers=header),
+                        jwt.encode(dict(claims, iat=claims["iat"] - 1), key, algorithm="RS256", headers=header),
+                    ):
+                        response = post(receiver, invalid)
+                        self.assertEqual(response.status_code, 400)
+                        self.assertEqual(response.json()["err"], "invalid_request")
+
+                    with closing(sqlite3.connect(database)) as db, db:
+                        db.execute("BEGIN IMMEDIATE")
+                        self.assertEqual(post(receiver, token).status_code, 503)
+
+                with server_for(config) as restarted, serve_https(restarted):
+                    replay = post(restarted, token)
+                    self.assertEqual((replay.status_code, replay.content), (202, b""))
+
+            with closing(sqlite3.connect(database)) as db:
+                stored = db.execute("""
+                    SELECT audience, subject_issuer, subject_id, event_type FROM received_events
+                """).fetchall()
+            self.assertCountEqual(stored, [
+                (f"urn:test:{row['source']}", row["subject"]["issuer"], row["subject"]["id"],
+                 event_types[row["operation"] == "session_revoked"])
+                for row in samples
+            ])
 
 
 if __name__ == "__main__":

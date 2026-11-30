@@ -1,6 +1,8 @@
 __pycache__/
 .venv/
 sender/local.json
+receiver/local.json
+gateway/local.json
 *.pem
 *.key
 *.secret

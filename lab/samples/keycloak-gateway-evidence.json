@@ -1,0 +1,344 @@
+{
+  "description": "Field-level evidence from a live Keycloak control/experiment rerun. HTTP pairs are ordered target, comparison. Decoded SETs and their SHA-256 digests are retained.",
+  "keycloak_version": "26.8.2",
+  "idp_issuer": "http://localhost:18080/realms/evidence-b55b82",
+  "gateway_url": "http://localhost:19102/app/",
+  "sender_transport": "HTTPS",
+  "receiver_path": "/events",
+  "trials": [
+    {
+      "operation": "session-revoked",
+      "enforcement": false,
+      "source": {
+        "id": "1991c045-a591-48bd-aa69-05e036883265",
+        "time": 1796024495536,
+        "operationType": "DELETE",
+        "resourceType": "USER_SESSION",
+        "resourcePath": "sessions/YD-yihU_lJPvOFU2J3uNHt6i",
+        "representation": "{\"offline\":false}"
+      },
+      "normalized": {
+        "record_key": "admin-events:1991c045-a591-48bd-aa69-05e036883265",
+        "operation": "session_revoked",
+        "subject": {
+          "id": "YD-yihU_lJPvOFU2J3uNHt6i",
+          "id_namespace": "oidc_sid",
+          "issuer": "http://localhost:18080/realms/evidence-b55b82",
+          "kind": "session"
+        }
+      },
+      "protected_header": {
+        "alg": "RS256",
+        "kid": "sender-rsa",
+        "typ": "secevent+jwt"
+      },
+      "set": {
+        "iss": "https://127.0.0.1:19100",
+        "aud": "urn:lab:keycloak",
+        "iat": 1796024495,
+        "jti": "23368aa2-9e9c-4d41-b26c-61628f8d79af",
+        "sub_id": {
+          "format": "opaque",
+          "id": "YD-yihU_lJPvOFU2J3uNHt6i"
+        },
+        "events": {
+          "https://schemas.openid.net/secevent/caep/event-type/session-revoked": {}
+        }
+      },
+      "delivery": {
+        "state": "delivered",
+        "http_status": 202
+      },
+      "receiver": {
+        "jti": "23368aa2-9e9c-4d41-b26c-61628f8d79af",
+        "issuer": "https://127.0.0.1:19100",
+        "audience": "urn:lab:keycloak",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+        "subject_issuer": "http://localhost:18080/realms/evidence-b55b82",
+        "subject_id": "YD-yihU_lJPvOFU2J3uNHt6i",
+        "issued_at": 1796024495,
+        "received_at": 1796024495,
+        "token_digest": "09e77c002bbd8e0944c708612a4639a80327694dda8e433d7c43ec86d97b46fa"
+      },
+      "gateway": {
+        "subject_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "YD-yihU_lJPvOFU2J3uNHt6i",
+          "auth_time": 1796024492
+        },
+        "other_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "PVb2PEXOvqOadKDxCoTNgECa",
+          "auth_time": 1796024494
+        },
+        "before_http": [
+          200,
+          200
+        ],
+        "after_http": [
+          200,
+          200
+        ]
+      },
+      "idp": {
+        "target_retained": false,
+        "other_retained": true
+      }
+    },
+    {
+      "operation": "credential-change",
+      "enforcement": false,
+      "source": {
+        "id": "1f63c101-4870-4a22-8003-fe296bbb06e9",
+        "time": 1796024502719,
+        "type": "UPDATE_PASSWORD",
+        "userId": "e3cdd498-7840-4b29-acde-c33059b17d82"
+      },
+      "normalized": {
+        "record_key": "events:1f63c101-4870-4a22-8003-fe296bbb06e9",
+        "operation": "password_changed",
+        "subject": {
+          "id": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "id_namespace": "oidc_sub",
+          "issuer": "http://localhost:18080/realms/evidence-b55b82",
+          "kind": "account"
+        }
+      },
+      "protected_header": {
+        "alg": "RS256",
+        "kid": "sender-rsa",
+        "typ": "secevent+jwt"
+      },
+      "set": {
+        "iss": "https://127.0.0.1:19100",
+        "aud": "urn:lab:keycloak",
+        "iat": 1796024503,
+        "jti": "ac20218a-a5d2-4dbe-bfef-76c9ffccc463",
+        "sub_id": {
+          "format": "iss_sub",
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82"
+        },
+        "events": {
+          "https://schemas.openid.net/secevent/caep/event-type/credential-change": {
+            "credential_type": "password",
+            "change_type": "update"
+          }
+        }
+      },
+      "delivery": {
+        "state": "delivered",
+        "http_status": 202
+      },
+      "receiver": {
+        "jti": "ac20218a-a5d2-4dbe-bfef-76c9ffccc463",
+        "issuer": "https://127.0.0.1:19100",
+        "audience": "urn:lab:keycloak",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "subject_issuer": "http://localhost:18080/realms/evidence-b55b82",
+        "subject_id": "e3cdd498-7840-4b29-acde-c33059b17d82",
+        "issued_at": 1796024503,
+        "received_at": 1796024503,
+        "token_digest": "3dc7b602064cbee728c47bf7c933e323caa8c8e38ce8ab70f3bc6d434bc1df60"
+      },
+      "gateway": {
+        "subject_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "Elczbz1HqWxaKFZ0Wm_QZ54h",
+          "auth_time": 1796024497
+        },
+        "other_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "d77a57f0-4462-4d9c-97a9-722a608160a5",
+          "sid": "2SfoVO6FOgmGHlyrd8eLim80",
+          "auth_time": 1796024499
+        },
+        "before_http": [
+          200,
+          200
+        ],
+        "after_http": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "operation": "session-revoked",
+      "enforcement": true,
+      "source": {
+        "id": "c1a60465-c0d3-4e48-941b-53bfbb538aed",
+        "time": 1796024510555,
+        "operationType": "DELETE",
+        "resourceType": "USER_SESSION",
+        "resourcePath": "sessions/M9467mPVovb0m94ExHo54Npy",
+        "representation": "{\"offline\":false}"
+      },
+      "normalized": {
+        "record_key": "admin-events:c1a60465-c0d3-4e48-941b-53bfbb538aed",
+        "operation": "session_revoked",
+        "subject": {
+          "id": "M9467mPVovb0m94ExHo54Npy",
+          "id_namespace": "oidc_sid",
+          "issuer": "http://localhost:18080/realms/evidence-b55b82",
+          "kind": "session"
+        }
+      },
+      "protected_header": {
+        "alg": "RS256",
+        "kid": "sender-rsa",
+        "typ": "secevent+jwt"
+      },
+      "set": {
+        "iss": "https://127.0.0.1:19100",
+        "aud": "urn:lab:keycloak",
+        "iat": 1796024511,
+        "jti": "c64b7ff6-ca79-4827-943c-4f59b0c2d482",
+        "sub_id": {
+          "format": "opaque",
+          "id": "M9467mPVovb0m94ExHo54Npy"
+        },
+        "events": {
+          "https://schemas.openid.net/secevent/caep/event-type/session-revoked": {}
+        }
+      },
+      "delivery": {
+        "state": "delivered",
+        "http_status": 202
+      },
+      "receiver": {
+        "jti": "c64b7ff6-ca79-4827-943c-4f59b0c2d482",
+        "issuer": "https://127.0.0.1:19100",
+        "audience": "urn:lab:keycloak",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+        "subject_issuer": "http://localhost:18080/realms/evidence-b55b82",
+        "subject_id": "M9467mPVovb0m94ExHo54Npy",
+        "issued_at": 1796024511,
+        "received_at": 1796024511,
+        "token_digest": "b288db36a681af55e15c54ca955dadcf11ab1086fa51451f8df9233df6a90082"
+      },
+      "gateway": {
+        "subject_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "M9467mPVovb0m94ExHo54Npy",
+          "auth_time": 1796024507
+        },
+        "other_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "G9EkKUp0YagMXT9nRb0YR730",
+          "auth_time": 1796024509
+        },
+        "before_http": [
+          200,
+          200
+        ],
+        "after_http": [
+          403,
+          200
+        ]
+      },
+      "idp": {
+        "target_retained": false,
+        "other_retained": true
+      }
+    },
+    {
+      "operation": "credential-change",
+      "enforcement": true,
+      "source": {
+        "id": "f9b5dc44-7545-4cb1-a0bb-e0bb962e0ac0",
+        "time": 1796024517808,
+        "type": "UPDATE_PASSWORD",
+        "userId": "e3cdd498-7840-4b29-acde-c33059b17d82"
+      },
+      "normalized": {
+        "record_key": "events:f9b5dc44-7545-4cb1-a0bb-e0bb962e0ac0",
+        "operation": "password_changed",
+        "subject": {
+          "id": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "id_namespace": "oidc_sub",
+          "issuer": "http://localhost:18080/realms/evidence-b55b82",
+          "kind": "account"
+        }
+      },
+      "protected_header": {
+        "alg": "RS256",
+        "kid": "sender-rsa",
+        "typ": "secevent+jwt"
+      },
+      "set": {
+        "iss": "https://127.0.0.1:19100",
+        "aud": "urn:lab:keycloak",
+        "iat": 1796024518,
+        "jti": "886610c8-e9ae-4478-bf99-cba4aaf98d53",
+        "sub_id": {
+          "format": "iss_sub",
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82"
+        },
+        "events": {
+          "https://schemas.openid.net/secevent/caep/event-type/credential-change": {
+            "credential_type": "password",
+            "change_type": "update"
+          }
+        }
+      },
+      "delivery": {
+        "state": "delivered",
+        "http_status": 202
+      },
+      "receiver": {
+        "jti": "886610c8-e9ae-4478-bf99-cba4aaf98d53",
+        "issuer": "https://127.0.0.1:19100",
+        "audience": "urn:lab:keycloak",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "subject_issuer": "http://localhost:18080/realms/evidence-b55b82",
+        "subject_id": "e3cdd498-7840-4b29-acde-c33059b17d82",
+        "issued_at": 1796024518,
+        "received_at": 1796024518,
+        "token_digest": "908bb044205b47c3215499cc9f22630b2b06ff6317eaa60dcc905983e8c50b4e"
+      },
+      "gateway": {
+        "subject_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+          "sid": "ZEXUF_AsySsFW0K-ArQ7-Hm7",
+          "auth_time": 1796024513
+        },
+        "other_before": {
+          "iss": "http://localhost:18080/realms/evidence-b55b82",
+          "sub": "d77a57f0-4462-4d9c-97a9-722a608160a5",
+          "sid": "2PdvkLMpIavoVokVlT4VVsnc",
+          "auth_time": 1796024515
+        },
+        "before_http": [
+          200,
+          200
+        ],
+        "after_http": [
+          302,
+          200
+        ],
+        "reauth": {
+          "prompt": "login",
+          "max_age": 0,
+          "subject_after": {
+            "iss": "http://localhost:18080/realms/evidence-b55b82",
+            "sub": "e3cdd498-7840-4b29-acde-c33059b17d82",
+            "sid": "ZEXUF_AsySsFW0K-ArQ7-Hm7",
+            "auth_time": 1796024519
+          },
+          "after_http": [
+            200,
+            200
+          ]
+        }
+      }
+    }
+  ]
+}

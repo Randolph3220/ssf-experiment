@@ -1,0 +1,30 @@
+{
+  "host": "127.0.0.1",
+  "port": 19101,
+  "database": "receiver.sqlite3",
+  "tls": {
+    "cert_file": "receiver.crt",
+    "key_file": "receiver.key"
+  },
+  "sender_ca_file": "lab-ca.crt",
+  "streams": [
+    {
+      "issuer": "https://localhost:19100",
+      "audience": "urn:lab:keycloak",
+      "subject_issuer": "http://localhost:18080/realms/lab-source",
+      "events": [
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
+      ]
+    },
+    {
+      "issuer": "https://localhost:19100",
+      "audience": "urn:lab:zitadel",
+      "subject_issuer": "http://localhost:19080",
+      "events": [
+        "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
+      ]
+    }
+  ]
+}
