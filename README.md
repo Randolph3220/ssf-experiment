@@ -2,6 +2,8 @@
 
 本项目用真实记录确定适配器接口。
 
+[当前实验进度](docs/progress.md) · [应用直接接入和接收库安装](lab/oidc_app/README.md) · [中期设计与实验证据](毕业论文/中期/设计与实验.md)
+
 - `sender/` 实现采集、事件处理和签名 Push。`receiver/` 实现独立 HTTPS Push 接收端。`tests/` 存放发送侧测试和收发联调测试。
 - `lab/idps/` 存放 Keycloak 和 WSO2 的启动配置。
 - `lab/samples/` 存放实测记录和离线转换结果。`lab/adapter-mapping.json` 记录字段映射。

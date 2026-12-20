@@ -1,0 +1,18 @@
+{
+  "port": 19103,
+  "issuer": "http://localhost:18080/realms/lab-source",
+  "client_id": "ssf-standalone-app",
+  "client_secret_env": "SSF_STANDALONE_CLIENT_SECRET",
+  "session_secret_env": "SSF_STANDALONE_SESSION_SECRET",
+  "redirect_uri": "https://localhost:19103/callback",
+  "tls": {
+    "cert_file": "../../sender/lab-tls.crt",
+    "key_file": "../../sender/lab-tls.key"
+  },
+  "ssf": {
+    "sender_issuer": "https://localhost:19100",
+    "audience": "urn:lab:standalone-app",
+    "sender_ca_file": "../../sender/lab-tls.crt",
+    "database": "standalone.sqlite3"
+  }
+}

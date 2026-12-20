@@ -8,11 +8,12 @@ import ssl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from ssf_receiver import MEDIA_TYPE
+
 from .store import Inbox
 from .verify import InvalidSET, KeysUnavailable, Verifier
 
 LOG = logging.getLogger("receiver")
-MEDIA_TYPE = "application/secevent+jwt"
 
 
 def handler_factory(verifier, inbox):

@@ -1,8 +1,12 @@
 __pycache__/
 .venv/
+/build/
+/dist/
+/*.egg-info/
 sender/local.json
 receiver/local.json
 gateway/local.json
+lab/oidc_app/local.json
 *.pem
 *.key
 *.secret

@@ -1,0 +1,210 @@
+{
+  "configuration": {
+    "keycloak": "26.8.2",
+    "sdk_distribution": "ssf_experiment_receiver-0.1.0-py3-none-any.whl",
+    "apps_outside_repository": true,
+    "client_backchannel_logout_configured": false,
+    "keycloak_poll_seconds": 0.5,
+    "push_poll_seconds": 0.25,
+    "python": "3.12",
+    "flask": "3.1.3",
+    "authlib": "1.9.12",
+    "browser": "Chromium in independent contexts",
+    "sdk_stream": "session-revoked"
+  },
+  "trials": [
+    {
+      "after": [
+        {
+          "status": 200,
+          "location": null
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "delete_completed_ms": 1797668618572,
+      "observed_ms": 1797668621197,
+      "poll_interval_ms": 200,
+      "label": "cookie_control",
+      "before_status": [
+        200,
+        200
+      ],
+      "same_account": true,
+      "target_sid": "oFWmzmJ80GD-R7lKjA1D3VxD",
+      "peer_sid": "69AMDdtI_0MJXTKtGqQNAqcE",
+      "source": {
+        "id": "092bdbf6-f631-4364-9c31-2a07ada31489",
+        "time_ms": 1797668618477,
+        "resource": "sessions/oFWmzmJ80GD-R7lKjA1D3VxD",
+        "offline": false
+      }
+    },
+    {
+      "after": [
+        {
+          "status": 403,
+          "location": null
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "delete_completed_ms": 1797668627500,
+      "observed_ms": 1797668628549,
+      "poll_interval_ms": 200,
+      "label": "cookie_sdk",
+      "before_status": [
+        200,
+        200
+      ],
+      "same_account": true,
+      "target_sid": "3tkxPp0TKD4G0kx4SsiZqGV4",
+      "peer_sid": "5QDwceC5ATiVuhXwaMUYo9mo",
+      "source": {
+        "id": "6f20ecbb-9e0b-4850-97d8-a3b097c67b14",
+        "time_ms": 1797668627485,
+        "resource": "sessions/3tkxPp0TKD4G0kx4SsiZqGV4",
+        "offline": false
+      },
+      "normalized": {
+        "record_key": "admin-events:6f20ecbb-9e0b-4850-97d8-a3b097c67b14",
+        "body": {
+          "operation": "session_revoked",
+          "record_key": "admin-events:6f20ecbb-9e0b-4850-97d8-a3b097c67b14",
+          "source": "keycloak-midterm",
+          "source_time": "2026-12-19T08:23:47.485000+00:00",
+          "subject": {
+            "id": "3tkxPp0TKD4G0kx4SsiZqGV4",
+            "id_namespace": "oidc_sid",
+            "issuer": "http://localhost:18080/realms/midterm-181d2818",
+            "kind": "session"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "delivery": {
+        "last_result": "202",
+        "attempts": 1
+      },
+      "accepted": {
+        "jti": "1697a78d-0846-4517-a1a8-5f62a1c68d95",
+        "issuer": "https://localhost:19100",
+        "audience": "urn:lab:midterm",
+        "subject_issuer": "http://localhost:18080/realms/midterm-181d2818",
+        "subject_id": "3tkxPp0TKD4G0kx4SsiZqGV4",
+        "issued_at": 1797668628,
+        "received_at": 1797668628,
+        "token_digest": "bb7613cd327e21c3d17b2908ba5956654be35904024038d6e1c7b8492365dea2"
+      }
+    },
+    {
+      "after": [
+        {
+          "status": 200,
+          "location": null
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "delete_completed_ms": 1797668633802,
+      "observed_ms": 1797668636425,
+      "poll_interval_ms": 200,
+      "label": "sqlite_control",
+      "before_status": [
+        200,
+        200
+      ],
+      "same_account": true,
+      "target_sid": "3fIoXFXTrTuLl0qqMoNog_Aw",
+      "peer_sid": "WBVNP2J76irr1o_8Y7y8OFhd",
+      "source": {
+        "id": "c8a5117f-5e80-496e-949a-9e21cd615c4b",
+        "time_ms": 1797668633792,
+        "resource": "sessions/3fIoXFXTrTuLl0qqMoNog_Aw",
+        "offline": false
+      },
+      "local_session_rows_after": {
+        "target": true,
+        "peer": true
+      }
+    },
+    {
+      "after": [
+        {
+          "status": 302,
+          "location": "/login"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "delete_completed_ms": 1797668642349,
+      "observed_ms": 1797668643407,
+      "poll_interval_ms": 200,
+      "label": "sqlite_sdk",
+      "before_status": [
+        200,
+        200
+      ],
+      "same_account": true,
+      "target_sid": "VOLLim6XmBtVTrQi8WRfv8lZ",
+      "peer_sid": "EHxYGfslHV25jV11kTvIUs88",
+      "source": {
+        "id": "6ddf67f8-cf1e-499f-af5c-091743cfea06",
+        "time_ms": 1797668642339,
+        "resource": "sessions/VOLLim6XmBtVTrQi8WRfv8lZ",
+        "offline": false
+      },
+      "normalized": {
+        "record_key": "admin-events:6ddf67f8-cf1e-499f-af5c-091743cfea06",
+        "body": {
+          "operation": "session_revoked",
+          "record_key": "admin-events:6ddf67f8-cf1e-499f-af5c-091743cfea06",
+          "source": "keycloak-midterm",
+          "source_time": "2026-12-19T08:24:02.339000+00:00",
+          "subject": {
+            "id": "VOLLim6XmBtVTrQi8WRfv8lZ",
+            "id_namespace": "oidc_sid",
+            "issuer": "http://localhost:18080/realms/midterm-181d2818",
+            "kind": "session"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "delivery": {
+        "last_result": "202",
+        "attempts": 1
+      },
+      "accepted": {
+        "jti": "8cd5c27e-929a-41fe-82f5-0819f20e2b03",
+        "issuer": "https://localhost:19100",
+        "audience": "urn:lab:midterm",
+        "subject_issuer": "http://localhost:18080/realms/midterm-181d2818",
+        "subject_id": "VOLLim6XmBtVTrQi8WRfv8lZ",
+        "issued_at": 1797668642,
+        "received_at": 1797668642,
+        "token_digest": "c3d813a3a36dac880c98b995c90d257295dd9e3ab2c79e79921bde162d95138a"
+      },
+      "local_session_rows_after": {
+        "target": false,
+        "peer": true
+      }
+    }
+  ],
+  "trial_notes": [
+    "The browser reused the original cookies. Client backchannel logout was unset.",
+    "One trial per mode. Target and peer use the same account and different Keycloak sessions.",
+    "Control trials report the last observation at roughly 2.6 s. Enabled trials report the first observed changed response.",
+    "The observation interval was a 200 ms delay between request pairs plus request time. Timing begins at receipt of the management API response.",
+    "Opaque IDs are from a disposable local realm. Raw SETs, cookies, passwords, keys and administrative tokens are omitted."
+  ]
+}
