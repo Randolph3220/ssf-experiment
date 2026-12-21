@@ -126,6 +126,7 @@ python -m gateway.main --config gateway/local.json
 1. 按上面的 HTTPS 联调步骤启动发送端和接收端。Keycloak 的采集客户端启用 Service accounts roles，为服务账号分配 `realm-management` 的 `view-events` 角色，并为客户端分配可选的 `kc-admin-api` scope。在 realm 中启用用户事件、管理事件和管理事件详情。发送流与接收流须允许 `session-revoked`，两者的 `subject_issuer` 与网关的 `issuer` 一致。
 2. 先保留网关配置中的 `"receiver_database": null`。用两个浏览器会话重复基线操作，等待目标 SET 入库后重新访问应用，记录两个 HTTP 状态。可以用接收库中 `received_events` 的 `subject_issuer`、`subject_id`、`jti` 将审计记录与发送结果对应起来。
 3. 将 `receiver_database` 改为接收库的路径，例如 `"../receiver/receiver.sqlite3"`。路径相对于网关配置文件。重启网关，用同一账号建立两个新会话，重复相同的撤销操作，确认入库后重访目标会话返回 `403`，另一条会话仍返回 `200`。
+4. 查看网关终端的 `access_decision`。目标请求的记录应为 `reason=session_revoked`、`status=403`。把记录的 `set_issuer`、`jti` 与接收库的 `issuer`、`jti` 对照。接收库的 `subject_issuer`、`subject_id` 则对应网关会话的 `iss`、`sid`。关闭处置时，受理的事件仍可入库，网关不会产生该撤销拦截记录。 [实测证据](lab/samples/keycloak-gateway-decision-evidence.json)
 
 配置了数据库时，网关在转发应用请求前只读查询已提交的撤销记录，按网关会话的 IdP 签发者与 `sid` 同时匹配。缺少 `sid` 时跳过该条会话的匹配。查询失败时应用请求返回 `503`，网关诊断地址仍可用于核对会话。实验观察的是网关入口的 HTTP 访问结果。
 

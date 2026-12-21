@@ -1,0 +1,137 @@
+{
+  "keycloak": "26.8.2",
+  "wheel": "ssf-experiment-receiver 0.1.0",
+  "external_verdict_inputs": [
+    "sender HTTP response",
+    "original browsers HTTP responses"
+  ],
+  "runtime": "wheel installed in isolated virtual environment outside repo",
+  "trials": [
+    {
+      "target_sid": "i_yOGvVlF02zeGUewGZ2Cwlb",
+      "peer_sid": "YsGknsNZVTY7e3b1-0YK99dQ",
+      "same_account": true,
+      "before": [
+        200,
+        200
+      ],
+      "delivery": {
+        "jti": "7eb27f3d-0def-4410-a403-37d4dbc5e45f",
+        "status": 202
+      },
+      "after": [
+        {
+          "status": 403,
+          "location": null
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "verdict": "pass",
+      "profile": "cookie",
+      "audit": {
+        "id": "3d28466b-5096-4611-a53f-d85c98036f13",
+        "resource": "sessions/i_yOGvVlF02zeGUewGZ2Cwlb"
+      },
+      "expected_target": {
+        "status": 403,
+        "location": null
+      },
+      "receiver_corroboration": {
+        "jti": "7eb27f3d-0def-4410-a403-37d4dbc5e45f",
+        "subject_id": "i_yOGvVlF02zeGUewGZ2Cwlb",
+        "token_digest": "c0658d63965ee7ec0d222ca96d622281e0dcf2b8ed1db16788dc431d8a43a647"
+      }
+    },
+    {
+      "target_sid": "ahHPCbIMajMmNSN9-MICkt5r",
+      "peer_sid": "21vblUvcj0n-PLd7Y3fZR_7X",
+      "same_account": true,
+      "before": [
+        200,
+        200
+      ],
+      "delivery": {
+        "jti": "3dbd25b3-da01-4b41-bbc0-842b332de84f",
+        "status": 202
+      },
+      "after": [
+        {
+          "status": 302,
+          "location": "/login"
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "verdict": "pass",
+      "profile": "sqlite",
+      "audit": {
+        "id": "5ccb2dd0-7e9c-4775-a142-d19cd834bb85",
+        "resource": "sessions/ahHPCbIMajMmNSN9-MICkt5r"
+      },
+      "expected_target": {
+        "status": 302,
+        "location": "/login"
+      },
+      "receiver_corroboration": {
+        "jti": "3dbd25b3-da01-4b41-bbc0-842b332de84f",
+        "subject_id": "ahHPCbIMajMmNSN9-MICkt5r",
+        "token_digest": "4f291fa515ead565764ab31ab75b7ba8ed594529707e226c12013cf9a0bca969"
+      }
+    },
+    {
+      "target_sid": "kBaoZR6V8JTUfFKPbroLl3nW",
+      "peer_sid": "MvOUxKoRjx0DrshcSKx9Mmm5",
+      "same_account": true,
+      "before": [
+        200,
+        200
+      ],
+      "delivery": {
+        "jti": "8ef6900b-11b3-4300-9095-3200789d3096",
+        "status": 202
+      },
+      "after": [
+        {
+          "status": 200,
+          "location": null
+        },
+        {
+          "status": 200,
+          "location": null
+        }
+      ],
+      "verdict": "fail",
+      "profile": "receipt_only",
+      "audit": {
+        "id": "5396cdf8-7b4f-4bf8-a466-e87b22470a8f",
+        "resource": "sessions/kBaoZR6V8JTUfFKPbroLl3nW"
+      },
+      "expected_target": {
+        "status": 403,
+        "location": null
+      },
+      "receiver_corroboration": {
+        "jti": "8ef6900b-11b3-4300-9095-3200789d3096",
+        "subject_id": "kBaoZR6V8JTUfFKPbroLl3nW",
+        "token_digest": "14bf3f5562a4c104529671b0c79adf3dd005e410a3c569fc43942cdd68284b94"
+      }
+    }
+  ],
+  "wheel_sha256": "c53ad0fccacbab96a61c72bf549fc09d7c5f8eae012abbefa312f96db7043f48",
+  "flask": "3.1.3",
+  "authlib": "1.9.12",
+  "browser": "Chromium in independent contexts",
+  "protected_path": "/me",
+  "backchannel_logout_configured": false,
+  "notes": [
+    "One isolated trial per profile. Session identifiers are from a disposable Keycloak realm.",
+    "The receipt-only app used the same installed receiver and stored the valid SET, but application access did not consult the inbox.",
+    "The external verdict did not access or assume any application database. The subsequent receiver corroboration is separate.",
+    "Raw SETs, cookies, credentials and administrator tokens are omitted."
+  ]
+}

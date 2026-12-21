@@ -117,8 +117,18 @@ class GatewayTest(unittest.TestCase):
             save("another-event", CREDENTIAL_CHANGE, issuer, "session-1")
             self.assertEqual(access(client).status_code, 200)
             save("target", SESSION_REVOKED, issuer, "session-1")
-            self.assertEqual(access(client).status_code, 403)
-            self.assertEqual(access(unrelated).status_code, 200)
+            with self.assertLogs("gateway", "INFO") as logs:
+                blocked = client.get(origin + APP_HOME, params={"trace": "not-for-logs"},
+                                     allow_redirects=False, timeout=5)
+                self.assertEqual(blocked.status_code, 403)
+                self.assertEqual(access(unrelated).status_code, 200)
+            record, = logs.records
+            prefix, decision = record.getMessage().split(" ", 1)
+            self.assertEqual(prefix, "access_decision")
+            self.assertEqual(json.loads(decision), {
+                "path": APP_HOME, "decision": "deny", "reason": "session_revoked", "status": 403,
+                "set_issuer": "https://sender.test", "jti": "target",
+            })
 
             old = unrelated.get(origin + GATEWAY_SESSION, timeout=5).json()
             save("password", CREDENTIAL_CHANGE, issuer, "user-1")

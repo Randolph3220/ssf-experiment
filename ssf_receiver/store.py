@@ -62,14 +62,25 @@ class AccessEvents:
         self.uri = Path(path).resolve().as_uri() + "?mode=ro"
 
     def for_identity(self, issuer, sub, sid):
+        revocation, cutoff = self.matching_events(issuer, sub, sid)
+        return int(revocation is not None), cutoff
+
+    def matching_events(self, issuer, sub, sid):
+        """Return a matching revocation's (SET issuer, jti) and the reauthentication cutoff."""
         with closing(sqlite3.connect(self.uri, uri=True, timeout=2)) as db:
-            return db.execute("""
-                SELECT EXISTS (
-                    SELECT 1 FROM received_events
+            sender, jti, cutoff = db.execute("""
+                WITH revocation AS (
+                    SELECT issuer, jti FROM received_events
                     WHERE event_type = ? AND subject_issuer = ? AND subject_id = ?
-                ), (
-                    SELECT MAX(COALESCE(MIN(json_extract(details, '$.event_timestamp'), received_at), received_at))
+                    ORDER BY received_at DESC, issuer, jti
+                    LIMIT 1
+                ), credentials AS (
+                    SELECT MAX(COALESCE(MIN(json_extract(details, '$.event_timestamp'), received_at),
+                                        received_at)) AS cutoff
                     FROM received_events
                     WHERE event_type = ? AND subject_issuer = ? AND subject_id = ?
                 )
+                SELECT revocation.issuer, revocation.jti, credentials.cutoff
+                FROM credentials LEFT JOIN revocation ON 1
             """, (SESSION_REVOKED, issuer, sid, CREDENTIAL_CHANGE, issuer, sub)).fetchone()
+        return ((sender, jti) if jti is not None else None), cutoff

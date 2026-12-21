@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 import os
 import re
 import secrets
@@ -27,6 +28,7 @@ GATEWAY_CALLBACK = "/__gateway/callback"
 GATEWAY_SESSION = "/__gateway/session"
 PROXY_HEADER = "X-SSF-Lab-Proxy"
 COOKIE_TOKEN = re.compile(r"[A-Za-z0-9_-]{43}")
+LOG = logging.getLogger("gateway")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -126,11 +128,17 @@ def gateway_handler(login, app_login, app_origin, proxy_key, access_events=None)
                 return self.json(identity)
             if access_events is not None:
                 try:
-                    revoked, cutoff = access_events.for_identity(identity["iss"], identity["sub"], identity["sid"])
+                    revocation, cutoff = access_events.matching_events(
+                        identity["iss"], identity["sub"], identity["sid"])
                 except sqlite3.Error:
                     return self.reply(503, b"Access event check unavailable.\n",
                                       [("Content-Type", "text/plain; charset=utf-8")])
-                if revoked:
+                if revocation is not None:
+                    sender, jti = revocation
+                    LOG.info("access_decision %s", json.dumps({
+                        "path": path, "decision": "deny", "reason": "session_revoked", "status": 403,
+                        "set_issuer": sender, "jti": jti,
+                    }))
                     return self.reply(403, b"Session revoked.\n", [("Content-Type", "text/plain; charset=utf-8")])
                 auth_time = identity["auth_time"]
                 if cutoff is not None and (auth_time is None or auth_time <= cutoff):
@@ -213,6 +221,7 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     config_file = parser.parse_args().config
     config = json.loads(config_file.read_text(encoding="utf-8"))
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     with servers(config, config_file.parent) as (gateway, app), running(app):
         print(f"Gateway {config['origin']}{APP_HOME} | private application port {app.server_port}", flush=True)
         try:

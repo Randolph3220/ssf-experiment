@@ -1,0 +1,148 @@
+{
+  "keycloak": "26.8.2",
+  "browser": "Chromium in independent contexts",
+  "transport": "HTTPS Push in both groups",
+  "path": "/app/",
+  "trials": [
+    {
+      "target": {
+        "iss": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "sub": "595434f3-727a-47d1-b0df-8bd06b11be7e",
+        "sid": "JdGilvCBhn2QAc2LOZWqROmz",
+        "auth_time": 1797837766
+      },
+      "peer": {
+        "iss": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "sub": "595434f3-727a-47d1-b0df-8bd06b11be7e",
+        "sid": "a_iJxfNU3YhJZze-1F5lQgC-",
+        "auth_time": 1797837768
+      },
+      "before": [
+        200,
+        200
+      ],
+      "after": [
+        200,
+        200
+      ],
+      "jti": "f67881ed-58d6-409e-9103-3052c9db878f",
+      "enforced": false,
+      "source": {
+        "id": "5579db08-afdd-4d58-a23e-e8a83059f02b",
+        "time_ms": 1797837769797,
+        "resource": "sessions/JdGilvCBhn2QAc2LOZWqROmz"
+      },
+      "normalized": {
+        "record_key": "admin-events:5579db08-afdd-4d58-a23e-e8a83059f02b",
+        "body": {
+          "operation": "session_revoked",
+          "record_key": "admin-events:5579db08-afdd-4d58-a23e-e8a83059f02b",
+          "source": "keycloak",
+          "source_time": "2026-12-21T07:22:49.797000+00:00",
+          "subject": {
+            "id": "JdGilvCBhn2QAc2LOZWqROmz",
+            "id_namespace": "oidc_sid",
+            "issuer": "http://localhost:18080/realms/gateway-lab-18f75242",
+            "kind": "session"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "delivery": {
+        "state": "delivered",
+        "last_result": "202",
+        "attempts": 1
+      },
+      "receiver": {
+        "issuer": "https://localhost:19100",
+        "jti": "f67881ed-58d6-409e-9103-3052c9db878f",
+        "subject_issuer": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "subject_id": "JdGilvCBhn2QAc2LOZWqROmz",
+        "token_digest": "a50b7c325d4da1cc548ac362815defb4574307b9322b71da124b0a4c95fefef4",
+        "received_at": 1797837770
+      },
+      "decision_logs": [],
+      "decision_log_lines": []
+    },
+    {
+      "target": {
+        "iss": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "sub": "595434f3-727a-47d1-b0df-8bd06b11be7e",
+        "sid": "PF-dCYUyWQQ6A06WpuSCNA7r",
+        "auth_time": 1797837775
+      },
+      "peer": {
+        "iss": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "sub": "595434f3-727a-47d1-b0df-8bd06b11be7e",
+        "sid": "AkrTFYEqZlbI52KCy4pfkj22",
+        "auth_time": 1797837778
+      },
+      "before": [
+        200,
+        200
+      ],
+      "after": [
+        403,
+        200
+      ],
+      "jti": "0c6d6808-cc41-494d-b6e9-710bd8e57bc8",
+      "enforced": true,
+      "source": {
+        "id": "58478a7b-4837-4f53-9327-f8023bbec5f2",
+        "time_ms": 1797837779098,
+        "resource": "sessions/PF-dCYUyWQQ6A06WpuSCNA7r"
+      },
+      "normalized": {
+        "record_key": "admin-events:58478a7b-4837-4f53-9327-f8023bbec5f2",
+        "body": {
+          "operation": "session_revoked",
+          "record_key": "admin-events:58478a7b-4837-4f53-9327-f8023bbec5f2",
+          "source": "keycloak",
+          "source_time": "2026-12-21T07:22:59.098000+00:00",
+          "subject": {
+            "id": "PF-dCYUyWQQ6A06WpuSCNA7r",
+            "id_namespace": "oidc_sid",
+            "issuer": "http://localhost:18080/realms/gateway-lab-18f75242",
+            "kind": "session"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "delivery": {
+        "state": "delivered",
+        "last_result": "202",
+        "attempts": 1
+      },
+      "receiver": {
+        "issuer": "https://localhost:19100",
+        "jti": "0c6d6808-cc41-494d-b6e9-710bd8e57bc8",
+        "subject_issuer": "http://localhost:18080/realms/gateway-lab-18f75242",
+        "subject_id": "PF-dCYUyWQQ6A06WpuSCNA7r",
+        "token_digest": "4ae4ee332a6c3cf417e3649f9c0d4b7b29aafe61c70b1bacafd7846e6e76e2eb",
+        "received_at": 1797837779
+      },
+      "decision_logs": [
+        {
+          "path": "/app/",
+          "decision": "deny",
+          "reason": "session_revoked",
+          "status": 403,
+          "set_issuer": "https://localhost:19100",
+          "jti": "0c6d6808-cc41-494d-b6e9-710bd8e57bc8"
+        }
+      ],
+      "decision_log_lines": [
+        "2026-12-21 15:23:00,337 INFO access_decision {\"path\": \"/app/\", \"decision\": \"deny\", \"reason\": \"session_revoked\", \"status\": 403, \"set_issuer\": \"https://localhost:19100\", \"jti\": \"0c6d6808-cc41-494d-b6e9-710bd8e57bc8\"}"
+      ]
+    }
+  ],
+  "notes": [
+    "Keycloak backchannel logout was unset for both OIDC clients.",
+    "Both groups used the original browser sessions after the target SET was committed.",
+    "The source ID is linked to the SET by subject and event type in each isolated trial. The sender delivery and receiver row were verified by comparing the SET body digest.",
+    "The gateway log identifies the matching event by its transmitter issuer and jti. Session identifiers in this file are from a disposable realm. Raw tokens, cookies and credentials are omitted.",
+    "One run per mode. This experiment does not measure propagation delay."
+  ]
+}
