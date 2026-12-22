@@ -1,0 +1,117 @@
+{
+  "zitadel": "4.16.0",
+  "ingestion": "HTTPS Actions v2 REST Async webhook directly into sender",
+  "proof_scope": "ZITADEL operation to receiver acceptance",
+  "password_operation": "User API with current password verification",
+  "targeted_revocation": {
+    "deleted_session": "405048710079184899",
+    "peer_session": "405048712478326787",
+    "peer_retained": true
+  },
+  "trials": [
+    {
+      "source_event": {
+        "event_type": "user.human.password.changed",
+        "aggregate_type": "user",
+        "aggregate_id": "405048701019488259",
+        "sequence": 3,
+        "created_at": "2026-12-22T07:17:24.761753+00:00"
+      },
+      "normalized_record": {
+        "record_key": "user:405048701019488259:3",
+        "body": {
+          "operation": "password_changed",
+          "record_key": "user:405048701019488259:3",
+          "source": "zitadel",
+          "source_time": "2026-12-22T07:17:24.761753Z",
+          "subject": {
+            "id": "405048701019488259",
+            "id_namespace": "oidc_sub",
+            "issuer": "http://localhost:19080",
+            "kind": "account"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "set_subject": {
+        "format": "iss_sub",
+        "iss": "http://localhost:19080",
+        "sub": "405048701019488259"
+      },
+      "set_event_details": {
+        "credential_type": "password",
+        "change_type": "update"
+      },
+      "delivery": {
+        "state": "delivered",
+        "last_result": "202",
+        "attempts": 1
+      },
+      "receiver": {
+        "issuer": "https://172.18.0.20:19200",
+        "jti": "cca82cda-41bf-4e23-ab59-b84e4f0f00f4",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+        "subject_issuer": "http://localhost:19080",
+        "subject_id": "405048701019488259",
+        "issued_at": 1797923845,
+        "received_at": 1797923845,
+        "token_digest": "728804cb7300ddbad87b63d6e733750b83fb2a62f8f00404cf8d39338ac10e86"
+      }
+    },
+    {
+      "source_event": {
+        "event_type": "session.terminated",
+        "aggregate_type": "session",
+        "aggregate_id": "405048710079184899",
+        "sequence": 5,
+        "created_at": "2026-12-22T07:17:28.321921+00:00"
+      },
+      "normalized_record": {
+        "record_key": "session:405048710079184899:5",
+        "body": {
+          "operation": "session_revoked",
+          "record_key": "session:405048710079184899:5",
+          "source": "zitadel",
+          "source_time": "2026-12-22T07:17:28.321921Z",
+          "subject": {
+            "id": "405048710079184899",
+            "id_namespace": "oidc_sid",
+            "issuer": "http://localhost:19080",
+            "kind": "session"
+          },
+          "time_kind": "recorded_at"
+        },
+        "status": "queued"
+      },
+      "set_subject": {
+        "format": "opaque",
+        "id": "405048710079184899"
+      },
+      "set_event_details": {},
+      "delivery": {
+        "state": "delivered",
+        "last_result": "202",
+        "attempts": 1
+      },
+      "receiver": {
+        "issuer": "https://172.18.0.20:19200",
+        "jti": "1e214e2b-fa19-497a-bdb0-ab81b46a50b8",
+        "event_type": "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+        "subject_issuer": "http://localhost:19080",
+        "subject_id": "405048710079184899",
+        "issued_at": 1797923848,
+        "received_at": 1797923848,
+        "token_digest": "c0a090446bca463cb092b824285f1a3e3ef231f0253ae96a178b1949b5e7ad4e"
+      }
+    }
+  ],
+  "tested_source_ref": "b6eaac9aca218b4c501295c7c37adf52702373f4",
+  "notes": [
+    "The test used disposable ZITADEL, PostgreSQL, sender and receiver instances. No temporary webhook collector was used.",
+    "For reproducibility the password operation used the test administrator API credential and explicitly supplied the existing user password.",
+    "Each source row was read from the test event store, matched to the sender record key, then linked to receiver acceptance by subject, event type, jti and matching delivery digest.",
+    "ZITADEL sessions were created via the Session API. Browser or gateway enforcement against ZITADEL was outside this test.",
+    "Raw signed payloads, session tokens, API credentials, passwords and keys are omitted."
+  ]
+}

@@ -95,6 +95,8 @@ python -m receiver.main --config receiver/local.json
 
 `lab/idps/zitadel/webhook-local.compose.yaml` 保留了早期用于取样的临时采集器配置。直推实验只需运行 ZITADEL、发送端和正式接收端。
 
+最终复核用 ZITADEL 4.16.0。可在测试账号上用 User API 的 `POST /v2/users/{user_id}/password` 提供当前密码并更改凭据，用 `POST /v2/sessions` 建立两条会话，再用 `DELETE /v2/sessions/{session_id}` 删除目标并从 Session API 核对另一条仍存在。记录所选源事件的 `aggregate_type`、`aggregate_id` 和 `sequence`，按 `类型:编号:序号` 对应发送库的源记录键，再核对匹配的投递和入库。 [复核证据](lab/samples/zitadel-webhook-closeout-evidence.json)
+
 ## Keycloak 网关访问基线
 
 网关与测试应用 A 分别注册为 OIDC 客户端，各自建立本地会话。应用后端监听回环地址，只接受网关发出的请求。此基线关闭 SET 处置，网关和应用同进程启动，默认本地会话有效期均为 30 分钟。
@@ -137,3 +139,5 @@ python -m gateway.main --config gateway/local.json
 网关按 IdP 签发者与 `sub` 取账号的最新改密时间门槛。使用发送端提供的 `event_timestamp`，缺失或晚于入库时间时使用 SQLite 的 `received_at`。无事件时间的延迟通知按到达处理，可能要求已登录的用户再认证。原样重投复用首次入库时间，有事件时间的旧通知会按事件时间参与比较。
 
 网关要求 ID Token 的 `auth_time` 严格晚于门槛。需要重新认证时，网关发送 `prompt=login` 和 `max_age=0`，回调验证同一账号及认证时间，成功后替换网关会话。时钟按秒比较。同秒或缺少有效 `auth_time` 的回调返回 `403`，可重新访问 `/app/` 发起认证。
+
+复核时先等改密 SET 入库，再用两个原会话检查首次访问的响应。目标出现重认证跳转时，用新密码完成认证，并在网关诊断入口核对 `auth_time` 晚于该 SET 的首次入库时间。 [复核证据](lab/samples/keycloak-password-closeout-evidence.json)

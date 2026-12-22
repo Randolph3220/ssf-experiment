@@ -1,6 +1,6 @@
 # 毕设实验进度
 
-更新日期 2026-12-21
+更新日期 2026-12-22
 
 ## 研究范围
 
@@ -20,6 +20,17 @@
 | Keycloak 改密组合实验 | 同一 Keycloak 26.8.2 与应用 A，用两个账号分别建立浏览器会话。通过 Keycloak 的自行改密流程更新一个账号的密码。两组均在线采集、签发 `credential-change` 并通过 HTTPS 投递，按 `jti` 核对接收端返回 202 且记录已入库。SET 未声明 `event_timestamp`，网关按入库时间判断，并验证新 ID Token 的 `auth_time` 晚于入库时间。 |
 
 改密映射为 `credential-change`，主体是 IdP 的签发者与账号标识。指定会话撤销映射为 `session-revoked`，主体携带约定的会话编号。缺少可用会话编号时，保留记录供排查。WSO2 样本中管理会话编号和 OIDC `sid` 不一致，可作为接入时需要核对标识的例子。字段依据见 [适配器映射记录](../lab/adapter-mapping.json)。
+
+### ZITADEL 直推的最终证据
+
+2026-12-22 用 ZITADEL 4.16.0 和 `b6eaac9` 的运行代码补跑两条事件。本轮在测试实例中经 User API 提供旧密码完成改密，经 Session API 建立两个会话并只删除其中一个。Actions v2 通过 HTTPS 直接通知发送端。先按源事件序号关联发送库，再核对 SET、接收库主体和投递正文摘要。两条接收响应均为 `202`，对照会话从 Session API 查询仍存在。
+
+| 源事件 | 该主体的事件序号 | SET `jti` 前八位 | 接收响应 |
+| --- | --- | --- | --- |
+| `user.human.password.changed` | 3 | `cca82cda` | `202` |
+| `session.terminated` | 5 | `1e214e2b` | `202` |
+
+此复核覆盖来源适配至验签入库。ZITADEL 的网关和浏览器处置超出本轮实验范围。 [完整记录](../lab/samples/zitadel-webhook-closeout-evidence.json) · [复现步骤](../README.md#zitadel-actions-直推)
 
 ## Keycloak 网关对照实验证据
 
@@ -54,6 +65,17 @@
 | 开启 | `58478a7b` | `0c6d6808` | `403 / 200` | `session_revoked`，`403`，命中同一 `jti` |
 
 两组都观察到撤销前 `200 / 200`。发送端实际投递的 SET 摘要与入库摘要一致。开启组的日志直接给出用于拦截的 SET 签发者和 `jti`，可连接到入库记录及对应的目标会话。日志保留受保护路径、处置原因和状态码，省略 Cookie、账号标识、`sid`、请求参数及 SET 正文。本轮每组一次，验证的是日志关联和处置结果。 [完整记录](../lab/samples/keycloak-gateway-decision-evidence.json) · [复现步骤](../README.md#指定会话撤销对照实验)
+
+### 改密重新认证的最终复核
+
+在 `b6eaac9` 的运行代码上使用 Keycloak 26.8.2 和两个独立浏览器上下文复跑。目标与对照使用不同账号。目标用户通过 Keycloak 的改密操作设置新密码，取消「退出其他会话」，两组都在改密 SET 入库后用原会话请求 `/app/`。
+
+| 网关处置 | 审计 ID 前八位 | SET `jti` 前八位 | 改密后目标 / 对照 | 新认证后目标 / 对照 |
+| --- | --- | --- | --- | --- |
+| 关闭 | `888f6871` | `8f1a6266` | `200 / 200` | — |
+| 开启 | `8212ee15` | `b390e0a3` | `302 / 200` | `200 / 200` |
+
+两组均收到 `202`。开启组的 OIDC 重认证含 `prompt=login` 和 `max_age=0`。用新密码认证后，账号标识与原登录一致，新的 `auth_time` 晚于本次事件的首次入库时间。入库主体与源审计中的账号标识一致。 [完整记录](../lab/samples/keycloak-password-closeout-evidence.json) · [复现步骤](../README.md#自行改密后的网关重新认证)
 
 ## 换电脑后如何复现
 
