@@ -1,0 +1,25 @@
+{
+  "version": "4.16.0",
+  "verified_at": "2026-12-28T06:48:34.929875+00:00",
+  "scope": "Chromium OIDC login through the Python gateway, ZITADEL Session API, and source event store",
+  "target_sid": "405915433976201219",
+  "peer_sid": "405915442180259843",
+  "same_account": true,
+  "before_get": [
+    200,
+    200
+  ],
+  "delete_status": 200,
+  "after_get": [
+    404,
+    200
+  ],
+  "source_event": {
+    "event_type": "session.terminated",
+    "aggregate_id": "405915433976201219",
+    "aggregate_type": "session",
+    "sequence": "8",
+    "created_at": "2026-12-28T06:48:34.824755Z"
+  },
+  "limits": "This trial did not run webhook delivery, SET reception, or a subsequent browser access comparison."
+}
